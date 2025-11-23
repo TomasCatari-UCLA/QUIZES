@@ -1,0 +1,55 @@
+- Ejercicios TIPO Quiz
+   1. Sean las clases:
+      - materia... codigo, nombre
+	  - dcyt... materias : materia[]
+	 
+	 Se requieren los siguientes métodos:
+	 1.1. dcyt.existeMateria(codigo) : boolean
+	      + codigo: de la materia a consultar
+	      + retorna TRUE si existe, FALSO caso contratio
+		  
+     1.2. dcyt.agregarMateria(codigo,nombre) : string | false
+          + codigo, nombre: datos para la amteria 
+          + No puede repetirse el código
+          + Sólo acepta 10 materias
+          + retorna la descripción del error
+          + retorna FALSE si no hay error
+		  
+   2. Sean las clases:
+      - dispositivo... codigo, laboratorio, ram, procesador
+	  - dcyt... dispositivos : dispositivo[]
+	 Se requieren los siguientes métodos:
+	 2.1. dcyt.conRam(ram) : string[]
+	      + ram: la cantidad de ram a buscar
+		  + retorna un array con los códigos de los equipos que cumplen
+     2.2. dcyt.cuantosConProcesador(procesador) : number
+	      + procesador: a buscar
+		  + retorna la cantidad de equipos que cumplen
+		  
+   3. Sean las clases:
+      - aspirante... cedula, nombre, puntaje
+	  - concurso... aspirantes : aspirante[]
+	 Se requieren los siguientes métodos:
+	 3.1. concurso.apruebanCon(nota) : aspirante[]
+	      + nota: la mínima aprobatoria
+		  + retorna un array con los datos de quienes aprueban
+     3.2 concurso.ganador() : aspirante
+	      + retorna los datos del ganador
+		  
+   4. Sean las clases:
+      - movimiento... id, tipo, monto
+	  - cuenta... movimientos : movimiento[]
+	  Se requieren los siguientes métodos:
+	  4.1. cuenta.saldo() : number
+	       + retorna el saldo de la cuenta
+		   + algunos montos son + y otros -
+      4.2. cuenta.movimientosTipo(tipo) : movimiento[]
+	       + tipo: a buscar
+		   + retorna un array de movimientos del tipo dado
+	  4.3. cuenta.saldoTipo(tipo) : number
+	       + tipo: a buscar
+	       + retorna el saldo de los movimientos del tipo dado
+
+   5. Sean las clases:
+	  - experto... cedula, nombre, numeroPregunta, respuesta
+	  - evento... expertos : experto[]

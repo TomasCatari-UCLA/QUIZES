@@ -1,0 +1,32 @@
+Respuestas al Quiz DEMO
+
+1. Validación del código de materia:
+   - El código debe tener 5 caracteres.
+   - Los dos primeros indican el semestre (por ejemplo: '01', '02', ...).
+   - Los tres últimos son letras del área (ejemplo: MAT, ING, PRO, CON).
+   - Para validar esto en JavaScript se puede usar una expresión regular:
+     /^[0-9]{2}[A-Z]{3}$/
+
+2. Consideraciones para agregar una materia a un estudiante:
+   - Verificar que el código de la materia sea válido.
+   - Verificar que el estudiante no tenga ya la materia inscrita.
+   - Verificar que el estudiante no tenga más de 4 materias inscritas.
+   - Si todo es correcto, agregar la materia al array de materiasInscritas.
+
+3. Sentido de retornar string | false en deleteMateria:
+   - Retornar 'false' si la eliminación fue exitosa (no hay error).
+   - Retornar un string con la descripción del error si no se pudo eliminar (por ejemplo, si la materia no existe).
+   - Esto permite saber si la operación fue exitosa o qué error ocurrió.
+
+4. Método asignarNota:
+   a. Lógica necesaria:
+      - Buscar la materia en el array de materiasInscritas del estudiante.
+      - Si existe, asignar la nota.
+      - Si no existe, retornar false o un mensaje de error.
+   b. Métodos de arrays necesarios:
+      - find (para buscar la materia)
+      - forEach o map (si se quiere recorrer y modificar)
+   c. Código JavaScript:
+      Ver archivo 'asignarNota.js'
+   d. Código TypeScript:
+      Ver archivo 'asignarNota.ts'
