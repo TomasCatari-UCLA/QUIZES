@@ -1,8 +1,8 @@
 // Ejemplo de clases y método asignarNota en TypeScript
 
 class Inscrita {
-    codigo: string;
-    nota: number | null;
+   public codigo: string;
+   public nota: number | null;
     constructor(codigo: string, nota: number | null = null) {
         this.codigo = codigo;
         this.nota = nota;
@@ -10,8 +10,8 @@ class Inscrita {
 }
 
 class mEstudiante {
-    cedula: number;
-    nombre: string;
+   public cedula: number;
+   public nombre: string;
     materiasInscritas: Inscrita[] = [];
     constructor(cedula: number, nombre: string) {
         this.cedula = cedula;

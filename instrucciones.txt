@@ -50,6 +50,24 @@
 	       + tipo: a buscar
 	       + retorna el saldo de los movimientos del tipo dado
 
-   5. Sean las clases:
+5. Sean las clases:
 	  - experto... cedula, nombre, numeroPregunta, respuesta
 	  - evento... expertos : experto[]
+	  Se requieren los siguientes métodos:
+	  5.1. evento.cantidadExpertosPregunta(numeroPregunta) : number
+	       + numeroPregunta: a buscar
+		   + retorna la cantidad de veces que se respondió
+	  5.2. evento.repuestasA(numeroPregunta) : string[]
+	       + numeroPregunta: a buscar
+		   + retorna un array con las respuestas respectivas
+		   
+   6. Sean las clases:
+      - donacion... cedula, motivo, monto
+	  - causa... donaciones : donacion[]
+	  Se requieren los siguientes métodos:
+	  6.1. causa.recaudado(motivo) : number
+	       + motivo: a buscar
+		   + retorna el total recaudado
+	  6.2. causa.cantidadDonantes(motivo) : number
+ 	       + motivo: a buscar
+		   + retorna la cantidad de donantes

@@ -1,32 +1,76 @@
 Respuestas al Quiz DEMO
 
-1. Validación del código de materia:
-   - El código debe tener 5 caracteres.
-   - Los dos primeros indican el semestre (por ejemplo: '01', '02', ...).
-   - Los tres últimos son letras del área (ejemplo: MAT, ING, PRO, CON).
-   - Para validar esto en JavaScript se puede usar una expresión regular:
-     /^[0-9]{2}[A-Z]{3}$/
+1. Validación del Código de la Materia (5 caracteres: 2 semestre + 3 área)
+¿Qué sugiere para lograr una validación que considere esto?
 
-2. Consideraciones para agregar una materia a un estudiante:
-   - Verificar que el código de la materia sea válido.
-   - Verificar que el estudiante no tenga ya la materia inscrita.
-   - Verificar que el estudiante no tenga más de 4 materias inscritas.
-   - Si todo es correcto, agregar la materia al array de materiasInscritas.
+Para validar un código con formato específico (ej. "04PRO"), 
+lo ideal es usar Expresiones Regulares (Regex) o validación por subcadenas.
 
-3. Sentido de retornar string | false en deleteMateria:
-   - Retornar 'false' si la eliminación fue exitosa (no hay error).
-   - Retornar un string con la descripción del error si no se pudo eliminar (por ejemplo, si la materia no existe).
-   - Esto permite saber si la operación fue exitosa o qué error ocurrió.
+Lógica Sugerida:
 
-4. Método asignarNota:
-   a. Lógica necesaria:
-      - Buscar la materia en el array de materiasInscritas del estudiante.
-      - Si existe, asignar la nota.
-      - Si no existe, retornar false o un mensaje de error.
-   b. Métodos de arrays necesarios:
-      - find (para buscar la materia)
-      - forEach o map (si se quiere recorrer y modificar)
-   c. Código JavaScript:
-      Ver archivo 'asignarNota.js'
-   d. Código TypeScript:
-      Ver archivo 'asignarNota.ts'
+Verificar que la longitud total del string sea exactamente 5.
+
+Verificar que los primeros 2 caracteres sean numéricos (representan el semestre,
+ ej. "01" al "10").
+
+Verificar que los últimos 3 caracteres sean letras y que 
+coincidan con las abreviaturas permitidas de las áreas 
+mencionadas (Matemáticas, Inglés, Programación, Contabilidad).
+ Ej: ['MAT', 'ING', 'PRO', 'CON'].
+
+ 2. Consideraciones al agregar una materia (addMateria)
+¿Qué consideraciones habría que tomar para agregar una materia a un estudiante? 
+(Nota: carga máxima 4 materias).
+
+Al programar el método addMateria(codigo), debes considerar tres validaciones 
+críticas antes de hacer el push al array:
+
+Capacidad de Carga (Tope): Verificar que el estudiante no tenga ya 4 materias inscritas.
+
+if (this.materiasInscritas.length >= 4) return "Carga llena";
+
+Duplicidad: Verificar que el estudiante no esté intentando inscribir 
+una materia que ya tiene inscrita.
+
+Usarías tu método auxiliar: if (this.inscritoEn(codigo)) return "Ya inscrita";
+
+Existencia (Opcional pero recomendada): Asegurarse de que el código
+que se intenta agregar sea válido y no sea vacío.
+
+3. Sentido del retorno string | false en deleteMateria
+¿Qué sentido tiene asignar un retorno string | false al método deleteMateria?
+
+Este tipo de retorno híbrido sirve para dar feedback (retroalimentación)
+detallado a la Interfaz de Usuario (UI):
+
+Retorna false: Indica que la operación falló porque, por lógica, no se pudo realizar.
+Ejemplo: El estudiante no tenía esa materia inscrita, por lo tanto, no se
+puede borrar lo que no existe.
+
+Retorna string: Indica éxito y además devuelve información útil para mostrar un
+mensaje al usuario. Ejemplo: Retorna el nombre de la materia eliminada 
+("Matemática I eliminada con éxito") para que la vista pueda mostrar
+una notificación "Toaster" o alerta confirmando qué se borró exactamente.
+
+4. Programación del método asignarNota
+a. Lógica necesaria: El objetivo es buscar una materia específica dentro del arreglo
+ de materiasInscritas usando su código y actualizarle la propiedad de la nota.
+
+Recibir codigo y nota.
+
+Recorrer el arreglo materiasInscritas.
+
+Encontrar el objeto que coincida con el codigo.
+
+Si se encuentra, asignar el valor de nota a ese objeto y retornar true.
+
+Si no se encuentra (se termina el recorrido), retornar false.
+
+b. ¿Qué métodos de arrays necesita? El método más eficiente y semánticamente
+ correcto es .find().
+
+.find(): Devuelve la referencia al objeto dentro del array. Al modificar el
+ objeto devuelto por find, se modifica el objeto dentro del array original.
+
+(También se podría usar .findIndex() o un ciclo for clásico, pero .find()
+es lo estándar en ES6+).
